@@ -159,7 +159,7 @@ Start the backend:
 npm run dev
 ```
 
-The backend runs at `http://localhost:4000`.
+The backend runs at https://tokenwise-backend-0ujt.onrender.com?utm_source=chatgpt.com.
 
 ### 3. Configure the frontend
 
@@ -178,7 +178,7 @@ Start the frontend:
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
+The frontend runs at https://token-wise-inky.vercel.app?utm_source=chatgpt.com.
 
 ### 4. Production build
 
