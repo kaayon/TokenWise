@@ -107,18 +107,17 @@ TokenWise/
 
 ## Screenshots and Demo
 
-Add screenshots of the actual running application in `docs/screenshots/`.
+
 
 | Screenshot | Description |
 |---|---|
-| `landing.png` | TokenWise landing page |
-| `analyzer.png` | Workload input and configuration |
-| `results.png` | Cost analysis and optimisation results |
-| `report.png` | Public report interface |
-
+| `Docs/Screenshots/dashboard.png | TokenWise landing page |
+| `Docs/Screenshots/cost_analyzer.png` | Workload input and configuration |
+| `Docs/Screenshots/report.png` |  results Public report interface  |
+| `Docs/Screenshots/data_extraction.png` | Cost analysis and optimisation results |
 ### Demo Video
 
-[Add demonstration video link here]
+https://youtu.be/G3K0H62Hqfg?si=5sVUKEBEgcNsAWzh
 
 ## Getting Started
 
