@@ -47,7 +47,7 @@ export const PAGE_META = {
   '/app': {
     title: 'Overview',
     subtitle: 'Workspace summary, active workloads, and optimisation benchmarks',
-    breadcrumbs: [{ label: 'Meterline', to: '/' }, { label: 'Overview' }],
+    breadcrumbs: [{ label: 'TokenWise', to: '/' }, { label: 'Overview' }],
   },
   '/app/analyzer': {
     title: 'Cost Analyzer',

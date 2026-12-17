@@ -1,3 +1,4 @@
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 
 export class ApiError extends Error {
@@ -10,20 +11,23 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest(path, options = {}) {
+  const { timeoutMs = 6000, ...fetchOptions } = options
+
   const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs || 6000)
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       headers: {
         'Content-Type': 'application/json',
-        ...(options.headers || {}),
+        ...(fetchOptions.headers || {}),
       },
+      ...fetchOptions,
       signal: controller.signal,
-      ...options,
     })
 
     const data = await response.json().catch(() => ({}))
+
     if (!response.ok) {
       throw new ApiError(
         data?.error || `Request failed with status ${response.status}`,

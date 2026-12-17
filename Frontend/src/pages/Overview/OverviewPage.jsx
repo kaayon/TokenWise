@@ -63,7 +63,7 @@ export function OverviewPage() {
       {preferences.showSamplePricingBadge && (
         <PrototypeBanner
           title="Sample Pricing Active"
-          message="All cost projections use Meterline's clearly labelled sample token rate card and run locally in your browser."
+          message="All cost projections use TokenWise's clearly labelled sample token rate card and run locally in your browser."
         />
       )}
 

@@ -25,7 +25,7 @@ import { MetricCard } from '../../components/common/MetricCard'
 import { PageHeader } from '../../components/common/PageHeader'
 import { PrototypeBanner } from '../../components/common/PrototypeBanner'
 import { ResultsSkeleton } from '../../components/common/Skeleton'
-import { MeterlineRecommendationCard } from '../../components/dashboard/MeterlineRecommendationCard'
+import { TokenWiseRecommendationCard } from '../../components/dashboard/TokenWiseRecommendationCard'
 import { ModelComparisonPanel } from '../../components/dashboard/ModelComparisonPanel'
 import { SequentialAssumptionsPanel } from '../../components/dashboard/SequentialAssumptionsPanel'
 import { WorkloadBreakdownTable } from '../../components/dashboard/WorkloadBreakdownTable'
@@ -257,9 +257,9 @@ export function ResultsPage() {
         <SequentialAssumptionsPanel sequentialSteps={sequentialSteps} />
       </section>
 
-      {/* Conditional Meterline Business Conversion Section */}
+      {/* Conditional TokenWise Business Conversion Section */}
       <section className="no-print">
-        <MeterlineRecommendationCard analysis={lastAnalysis} />
+        <TokenWiseRecommendationCard analysis={lastAnalysis} />
       </section>
 
       {/* Lead Capture & Report Saving — Strictly gated until user runs an analysis */}

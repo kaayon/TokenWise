@@ -9,7 +9,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Logo to="/" />
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-500">
-              Meterline helps engineering and finance teams audit LLM inference expenditure,
+              TokenWise helps engineering and finance teams audit LLM inference expenditure,
               benchmark alternative models, and quantify savings from caching, batching, and
               routing without vendor lock-in.
             </p>
@@ -73,7 +73,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/app/docs#about" className="hover:text-slate-900">
-                  About Meterline
+                  About TokenWise
                 </Link>
               </li>
               <li>
@@ -86,7 +86,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <span>© {new Date().getFullYear()} Meterline Inc. (Fictional SaaS Prototype)</span>
+          <span>© {new Date().getFullYear()} TokenWise Inc. (Fictional SaaS Prototype)</span>
           <span>Built with deterministic client-side cost modelling.</span>
         </div>
       </div>

@@ -35,7 +35,7 @@ The frontend provides an interactive interface where users can enter workload in
 
 ### 3. AI-Powered Workload Intake
 - Plain-English workload description interface.
-- Structured workload extraction through AI integration.
+- Gemini-powered structured workload extraction.
 - Review and correction of extracted workload information before analysis.
 
 ### 4. Optimisation Results Dashboard
@@ -61,131 +61,46 @@ The frontend provides an interactive interface where users can enter workload in
 - Model alternatives for different workload requirements.
 
 ## Project Structure
-FRONTEND/SRC
-|   App.css
-|   App.jsx
-|   index.css
-|   main.jsx
-|
-+---assets
-|       hero.png
-|       react.svg
-|       vite.svg
-|
-+---components
-|   +---charts
-|   |       OptimizationWaterfallChart.jsx
-|   |       SpendComparisonChart.jsx
-|   |
-|   +---common
-|   |       Badge.jsx
-|   |       Button.jsx
-|   |       Card.jsx
-|   |       ConfirmDialog.jsx
-|   |       DataTable.jsx
-|   |       EmptyState.jsx
-|   |       Input.jsx
-|   |       Logo.jsx
-|   |       MetricCard.jsx
-|   |       PageHeader.jsx
-|   |       PrototypeBanner.jsx
-|   |       Select.jsx
-|   |       Skeleton.jsx
-|   |       Textarea.jsx
-|   |       Tooltip.jsx
-|   |
-|   +---dashboard
-|   |       MeterlineRecommendationCard.jsx
-|   |       ModelComparisonPanel.jsx
-|   |       SequentialAssumptionsPanel.jsx
-|   |       WorkloadBreakdownTable.jsx
-|   |
-|   +---forms
-|   |       LeadCaptureForm.jsx
-|   |       PlainEnglishIntake.jsx
-|   |       WorkloadManualBuilder.jsx
-|   |
-|   +---layout
-|   |       AppShell.jsx
-|   |       Breadcrumbs.jsx
-|   |       Footer.jsx
-|   |       PublicNavbar.jsx
-|   |       Sidebar.jsx
-|   |       Topbar.jsx
-|   |
-|   \---reports
-|           SharePreviewCard.jsx
-|
-+---constants
-|       navigation.js
-|       providers.js
-|
-+---context
-|       contextObjects.js
-|       PreferencesContext.jsx
-|       WorkloadContext.jsx
-|
-+---data
-|       mockPricingCatalog.js
-|       mockReports.js
-|       mockWorkloads.js
-|
-+---hooks
-|       useMediaQuery.js
-|       usePreferences.js
-|       useWorkloads.js
-|
-+---pages
-|   +---CostAnalyzer
-|   |       CostAnalyzerPage.jsx
-|   |
-|   +---Documentation
-|   |       DocumentationPage.jsx
-|   |
-|   +---Landing
-|   |       LandingPage.jsx
-|   |
-|   +---Overview
-|   |       OverviewPage.jsx
-|   |
-|   +---Pricing
-|   |       PricingPage.jsx
-|   |
-|   +---PublicReport
-|   |       PublicReportPage.jsx
-|   |
-|   +---Reports
-|   |       ReportsPage.jsx
-|   |
-|   +---Results
-|   |       ResultsPage.jsx
-|   |
-|   \---Settings
-|           SettingsPage.jsx
-|
-+---routes
-|       AppRoutes.jsx
-|
-+---services
-|       analysisService.js
-|       apiClient.js
-|       extractionService.js
-|       pricingService.js
-|       reportService.js
-|
-\---utils
-        calculations.js
-        clipboard.js
-        filters.js
-        formatters.js
-        storage.js
-        validation.js
+
+```text
+Frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── charts/
+│   │   ├── common/
+│   │   ├── dashboard/
+│   │   ├── forms/
+│   │   ├── layout/
+│   │   └── reports/
+│   ├── constants/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   │   ├── CostAnalyzer/
+│   │   ├── Documentation/
+│   │   ├── Landing/
+│   │   ├── Overview/
+│   │   ├── Pricing/
+│   │   ├── PublicReport/
+│   │   ├── Reports/
+│   │   ├── Results/
+│   │   └── Settings/
+│   ├── routes/
+│   ├── services/
+│   └── utils/
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
 ## Installation and Setup
 
 ### Prerequisites
-- Node.js
-- npm
+- Node.js 22 or a compatible supported version.
+- npm.
 
 ### 1. Navigate to the frontend directory
 
@@ -199,16 +114,32 @@ cd Frontend
 npm install
 ```
 
-### 3. Start the development server
+### 3. Configure the environment
+
+Create a `.env` file if you need to connect to a separately deployed backend:
+
+```env
+VITE_API_BASE_URL=http://localhost:4000
+```
+
+For local development using the configured Vite proxy, leave `VITE_API_BASE_URL` blank.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 4. Build for production
+### 5. Build for production
 
 ```bash
 npm run build
+```
+
+### 6. Run lint checks
+
+```bash
+npm run lint
 ```
 
 ## Application Architecture
@@ -221,13 +152,18 @@ The frontend follows a component-based architecture.
 - **Services:** Handle communication with backend APIs.
 - **Hooks:** Encapsulate reusable React logic.
 - **Utils:** Contain formatting and helper functions.
-- **Data:** Contains static or mock data used by the interface.
+- **Data:** Contains static or sample data used by the interface.
 
-The frontend communicates with the backend through API services, keeping presentation logic separate from business logic.
+The frontend communicates with the Express backend through API services, keeping presentation logic separate from business logic.
 
 ## Development Status
 
-The frontend is developed as the user-facing layer of the TokenWise application.
+The TokenWise frontend is integrated with the Express backend for workload extraction, deterministic cost analysis, pricing information, and report-related operations.
 
-It is designed to integrate with the backend services responsible for AI-based workload extraction, cost optimisation, database operations, lead management, and report generation.
+The application supports manual workload entry, Gemini-powered natural-language extraction, user review of extracted data, cost optimisation dashboards, and report interfaces.
 
+**Current prototype limitations:**
+- Pricing data is sample reference data and requires verification before financial use.
+- Backend report and lead storage currently uses in-memory data and is not persistent.
+- Transactional email delivery and production database integration are not yet implemented.
+- Production deployment and environment configuration are separate from local development.

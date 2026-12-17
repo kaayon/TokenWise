@@ -147,7 +147,7 @@ export function analyzeSingleWorkload(workload) {
   }
   const costAfterRouting = Math.max(0, costAfterBatching - routingSavings)
 
-  // Step 5: Committed Capacity Discount (20% Meterline commercial commitment on remaining spend)
+  // Step 5: Committed Capacity Discount (20% TokenWise commercial commitment on remaining spend)
   const committedSavings = costAfterRouting * COMMITTED_CAPACITY_DISCOUNT
   const costAfterCommitted = Math.max(0, costAfterRouting - committedSavings)
 
@@ -320,15 +320,15 @@ export function analyzeWorkloads(workloads = []) {
       step: 'After Committed Capacity (20%)',
       cost: totals.costAfterCommitted,
       stepSavings: totals.committedSavings,
-      note: 'Optional Meterline committed-throughput discount applied to the post-routing spend.',
+      note: 'Optional TokenWise committed-throughput discount applied to the post-routing spend.',
     },
   ]
 
-  let meterlineTier = 'intermediate'
+  let recommendationTier = 'intermediate'
   if (monthlySavings > 1000) {
-    meterlineTier = 'enterprise'
+    recommendationTier = 'enterprise'
   } else if (monthlySavings < 50 || savingsPct < 8) {
-    meterlineTier = 'efficient'
+    recommendationTier = 'efficient'
   }
 
   return {
@@ -349,6 +349,6 @@ export function analyzeWorkloads(workloads = []) {
     },
     levers,
     sequentialSteps,
-    meterlineTier,
+    recommendationTier,
   }
 }

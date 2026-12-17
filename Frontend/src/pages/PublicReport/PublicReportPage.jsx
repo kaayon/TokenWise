@@ -58,7 +58,7 @@ export function PublicReportPage() {
     if (navigator?.share) {
       try {
         await navigator.share({
-          title: report?.title || 'Meterline Cost Audit',
+          title: report?.title || 'TokenWise Cost Audit',
           text: `Projected LLM savings report (${formatPercentage(analysis?.summary.savingsPct || 0)} reduction)`,
           url: shareUrl,
         })
@@ -93,7 +93,7 @@ export function PublicReportPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `${report.id}-meterline-report.json`
+    a.download = `${report.id}-tokenwise-report.json`
     a.click()
     URL.revokeObjectURL(url)
     toast.success('Downloaded sanitized JSON report')

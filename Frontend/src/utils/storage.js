@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'meterline_'
+const STORAGE_PREFIX = 'tokenwise_'
 
 export function readStorage(key, fallback) {
   try {

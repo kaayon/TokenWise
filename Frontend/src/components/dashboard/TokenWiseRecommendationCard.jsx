@@ -15,10 +15,10 @@ import { Button } from '../common/Button'
 import { Card, CardContent } from '../common/Card'
 import { Input } from '../common/Input'
 
-export function MeterlineRecommendationCard({ analysis }) {
+export function TokenWiseRecommendationCard({ analysis }) {
   const { preferences } = usePreferences()
   const currency = preferences.currency
-  const { meterlineTier, summary } = analysis
+  const { recommendationTier, summary } = analysis
 
   const [consultOpen, setConsultOpen] = useState(false)
   const [consultDone, setConsultDone] = useState(false)
@@ -64,7 +64,7 @@ export function MeterlineRecommendationCard({ analysis }) {
     }
   }
 
-  if (meterlineTier === 'enterprise') {
+  if (recommendationTier === 'enterprise') {
     return (
       <>
         <Card className="border-slate-900 bg-slate-900 text-white">
@@ -73,7 +73,7 @@ export function MeterlineRecommendationCard({ analysis }) {
               <div className="max-w-2xl space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
-                    Meterline Committed Capacity Fit
+                    TokenWise Committed Capacity Fit
                   </Badge>
                   <Badge className="border-slate-700 bg-slate-800 text-slate-300">
                     Assumed 20% Additional Discount
@@ -91,7 +91,7 @@ export function MeterlineRecommendationCard({ analysis }) {
                 <p className="text-sm leading-relaxed text-slate-300">
                   Because your technical optimisations exceed{' '}
                   <span className="font-mono">{formatCurrency(1000, currency)}/mo</span>, your
-                  throughput profile qualifies for Meterline&apos;s committed capacity pools:
+                  throughput profile qualifies for TokenWise&apos;s committed capacity pools:
                   guaranteed token-per-minute (TPM) headroom, unified failover across providers, and
                   an assumed <strong>20% committed discount</strong> bringing monthly spend down to{' '}
                   <span className="font-mono font-semibold text-white">
@@ -149,7 +149,7 @@ export function MeterlineRecommendationCard({ analysis }) {
                     </div>
                     <p className="text-xs leading-relaxed">
                       No email was sent in this frontend-only build. In production, this submits
-                      your workload capacity profile to Meterline&apos;s solutions engineering
+                      your workload capacity profile to TokenWise&apos;s solutions engineering
                       calendar.
                     </p>
                     <Button size="sm" onClick={() => setConsultOpen(false)}>
@@ -199,7 +199,7 @@ export function MeterlineRecommendationCard({ analysis }) {
     )
   }
 
-  if (meterlineTier === 'efficient') {
+  if (recommendationTier === 'efficient') {
     return (
       <Card className="border-slate-200 bg-white">
         <CardContent className="p-6">
@@ -254,7 +254,6 @@ export function MeterlineRecommendationCard({ analysis }) {
     )
   }
 
-  // Intermediate savings ($50 – $1,000 / mo)
   return (
     <Card className="border-slate-200 bg-white">
       <CardContent className="p-6">

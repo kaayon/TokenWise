@@ -21,7 +21,7 @@ function NotFoundPage() {
         <EmptyState
           icon={Compass}
           title="Page not found"
-          description="The requested Meterline page could not be located."
+          description="The requested TokenWise page could not be located."
           action={
             <Link to="/app">
               <Button variant="primary">Return to Workspace</Button>

@@ -63,6 +63,7 @@ export async function extractWorkloadFromDescription(description) {
     return await apiRequest('/api/v1/workloads/extract', {
       method: 'POST',
       body: JSON.stringify({ description: trimmed }),
+      timeoutMs: 30000,
     })
   } catch (err) {
     if (err instanceof ApiError && err.status >= 400 && err.status < 500) {

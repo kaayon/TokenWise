@@ -251,7 +251,7 @@ function WorkloadRowCard({
             <Select
               id={`wl-quality-${index}`}
               label="Quality Requirement"
-              tooltip="Controls which model tiers Meterline considers when recommending alternatives."
+              tooltip="Controls which model tiers TokenWise considers when recommending alternatives."
               error={rowErrors.qualityRequirement?.message}
               options={QUALITY_REQUIREMENTS.map((q) => ({ value: q.id, label: q.label }))}
               {...register(`workloads.${index}.qualityRequirement`)}
@@ -484,7 +484,7 @@ export function WorkloadManualBuilder({
       <ConfirmDialog
         open={confirmResetOpen}
         title="Reset workloads to sample benchmark?"
-        description="This replaces your current local workload entries with Meterline's 3-workload SaaS sample dataset."
+        description="This replaces your current local workload entries with TokenWise's 3-workload SaaS sample dataset."
         confirmLabel="Reset Workloads"
         variant="primary"
         onConfirm={handleResetDefaults}

@@ -18,7 +18,7 @@ export function Logo({ to = '/', size = 'md', showTag = false }) {
         <rect x="21" y="7" width="4" height="18" rx="1" fill="#10B981" />
       </svg>
       <span className={`font-semibold tracking-tight text-slate-900 ${textSize}`}>
-        Meterline
+        TokenWise
       </span>
       {showTag && (
         <span className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-600">

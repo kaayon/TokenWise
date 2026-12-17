@@ -97,7 +97,7 @@ export function SequentialAssumptionsPanel({ sequentialSteps = [] }) {
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
               <span>
-                <strong>Sample Rate Card:</strong> All token unit prices come from Meterline&apos;s
+                <strong>Sample Rate Card:</strong> All token unit prices come from TokenWise&apos;s
                 clearly labelled sample pricing catalogue.
               </span>
             </li>

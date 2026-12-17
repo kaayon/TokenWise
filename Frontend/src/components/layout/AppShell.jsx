@@ -12,7 +12,7 @@ export function AppShell() {
   const { lastAnalysis } = useWorkloads()
 
   const meta = PAGE_META[location.pathname] || {
-    title: 'Meterline Workspace',
+    title: 'TokenWise Workspace',
     breadcrumbs: [{ label: 'Overview', to: '/app' }],
   }
 

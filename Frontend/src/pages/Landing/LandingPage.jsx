@@ -51,7 +51,7 @@ const FEATURES = [
     icon: Building2,
     title: 'Committed Capacity Discounts',
     description:
-      'Evaluate when your post-optimisation run rate qualifies for Meterline committed throughput pools with an assumed 20% volume commitment reduction.',
+      'Evaluate when your post-optimisation run rate qualifies for TokenWise committed throughput pools with an assumed 20% volume commitment reduction.',
   },
 ]
 
@@ -66,7 +66,7 @@ const STEPS = [
     number: '02',
     title: 'Model Sequential Optimisations',
     description:
-      'Meterline applies model right-sizing, prompt caching, batching, and routing strictly in sequence so savings are never double-counted.',
+      'TokenWise applies model right-sizing, prompt caching, batching, and routing strictly in sequence so savings are never double-counted.',
   },
   {
     number: '03',
@@ -98,7 +98,7 @@ export function LandingPage() {
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-                Meterline helps engineering and finance teams audit LLM API expenditure, compare
+                TokenWise helps engineering and finance teams audit LLM API expenditure, compare
                 models across major providers, and uncover verifiable savings through model
                 right-sizing, prompt caching, batch processing, and intelligent routing.
               </p>
@@ -272,7 +272,7 @@ export function LandingPage() {
               Built for engineering precision, not inflated savings claims.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Most calculators multiply discounts independently and overstate ROI. Meterline models
+              Most calculators multiply discounts independently and overstate ROI. TokenWise models
               every optimisation sequentially on remaining spend.
             </p>
           </div>
@@ -303,7 +303,7 @@ export function LandingPage() {
                 Transparent Trade-Offs
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                If your workloads are already lean, Meterline tells you honestly instead of
+                If your workloads are already lean, TokenWise tells you honestly instead of
                 recommending unnecessary migrations.
               </p>
             </div>

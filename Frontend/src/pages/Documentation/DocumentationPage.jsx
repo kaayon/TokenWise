@@ -9,7 +9,7 @@ export function DocumentationPage() {
     <div className="max-w-4xl space-y-6">
       <PageHeader
         title="Documentation & Methodology"
-        description="Transparent documentation of Meterline's sequential cost calculations, privacy model, and prototype boundaries."
+        description="Transparent documentation of TokenWise's sequential cost calculations, privacy model, and prototype boundaries."
         actions={
           <Link to="/app/analyzer">
             <Button variant="primary" size="sm">
@@ -31,7 +31,7 @@ export function DocumentationPage() {
           <p>
             A common failure in LLM ROI calculators is summing percentage discounts independently
             (for example, claiming 60% from model downgrade + 50% from batching + 50% from caching =
-            160% savings). Meterline prevents double-counting by applying every lever strictly to
+            160% savings). TokenWise prevents double-counting by applying every lever strictly to
             the <strong>remaining monthly spend</strong> from the previous stage:
           </p>
           <ol className="list-decimal space-y-2 pl-5 text-xs sm:text-sm">
@@ -43,7 +43,7 @@ export function DocumentationPage() {
               <strong>Step 1 — Model Downgrade:</strong> Evaluates catalog alternatives satisfying
               your quality constraint (<em>Must Stay Frontier</em>, <em>Good Enough Is Fine</em>, or{' '}
               <em>Cheapest That Works</em>). If a qualifying model lowers baseline spend by at
-              least 2%, Meterline recommends that target model.
+              least 2%, TokenWise recommends that target model.
             </li>
             <li>
               <strong>Step 2 — Prompt Caching:</strong> Applied exclusively to the repeated input
@@ -124,7 +124,7 @@ export function DocumentationPage() {
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
             <p>
               <strong>No login or API keys required:</strong> You never have to share provider API
-              keys, prompt payloads, or customer transcripts to run a Meterline cost audit.
+              keys, prompt payloads, or customer transcripts to run a TokenWise cost audit.
             </p>
           </div>
           <div className="flex items-start gap-2.5">
@@ -146,17 +146,17 @@ export function DocumentationPage() {
         </CardContent>
       </Card>
 
-      {/* About Meterline */}
+      {/* About TokenWise */}
       <Card id="about">
         <CardHeader>
           <div className="flex items-center gap-2">
             <Building2 className="h-4 w-4 text-slate-500" />
-            <CardTitle>About Meterline</CardTitle>
+            <CardTitle>About TokenWise</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
           <p>
-            Meterline is a fictional B2B SaaS financial analytics and inference optimisation
+            TokenWise is a fictional B2B SaaS financial analytics and inference optimisation
             platform designed for engineering teams managing production LLM expenditure.
           </p>
           <p>
